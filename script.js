@@ -13,43 +13,44 @@ let finalBet = document.getElementById('finalBet')
 let points;
 //state machine to keep track of if were adding points to on or another
 const questions = [//questions [q].questions.find(q=>q.question)
-      { category: 'Sports', value: 100, question: "What sport uses a bat and a mit?", answer: "baseball" },
-      {category: 'Sports', value: 200, question: "when is baseball season", answer: "spring" },
-      {category: 'Sports', value: 300, question: "what play is made when a player gets hit by a ball(IN DEVELOPMENT)", answer: "a walk"},
-      {category: 'Sports', value: 400, question: "what is the biggesat sports fan rivalry in baseball", answer: "redsox vs yankees"},
-      {category: 'Sports', value: 500, question:"what is david ortiz's nickname everyone called him", answer: "bigpoppy"},
 
+{ category: 'Sports', value: 100, question: "What sport uses a bat and a mitt?", answer: "baseball" },
+{ category: 'Sports', value: 200, question: "When is baseball season?", answer: "spring" },
+{ category: 'Sports', value: 300, question: "What play is made when a player gets hit by a ball (IN DEVELOPMENT)?", answer: "a walk" },
+{ category: 'Sports', value: 400, question: "What is the biggest sports rivalry in baseball?", answer: "red sox vs. yankees" },
+{ category: 'Sports', value: 500, question: "What is the nickname everyone called David Ortiz?", answer: "big papi" },
 
-      {category: 'When', value: 100, question: "when is the month of christmas", answer: "december" },
-      {category: 'When', value: 200, question: "what day is christmas on", answer: "december 25th" },
-      {category: 'When', value: 300, question: "when does santa eat the cookies and drink the milk", answer: "christmas eve"},
-      {category: 'When', value: 400, question: "when is the month of valentines day", answer:"febuary"},
-      {category: 'When', value: 500, question:"true or false valentines day is for LOVE", answer:" true"},
+{ category: 'When', value: 100, question: "In what month is Christmas?", answer: "december" },
+{ category: 'When', value: 200, question: "What day is Christmas?", answer: "december 25th" },
+{ category: 'When', value: 300, question: "When does Santa eat the cookies and drink the milk?", answer: "christmas eve" },
+{ category: 'When', value: 400, question: "In what month is Valentine's Day?", answer: "february" },
+{ category: 'When', value: 500, question: "True or false: Valentine's Day is about love?", answer: "true" },
 
-      {category: 'Video games', value: 100, question: "What does CSGO stand for ", answer: "counter strik global offensive" },
-      {category: 'Video games', value: 200, question: "Minecraft is now owned by which major tech company", answer: "microsoft" },
-      {category: 'Video games', value: 300, question: "skyrim costs how much to develope", answer: "100 million"},
-      {category: 'Video games', value: 400, question: "whats the most anticpated game in 2026", answer:"gta6"},
-      {category: 'Video games', value: 500, question:"Faze clan competes most in what game", answer:"CSGO"},
+{ category: 'Video games', value: 100, question: "What does CS:GO stand for?", answer: "counter strike global offensive" },
+{ category: 'Video games', value: 200, question: "Minecraft is now owned by which major tech company?", answer: "microsoft" },
+{ category: 'Video games', value: 300, question: "How much did Skyrim cost to develop?", answer: "100 million" },
+{ category: 'Video games', value: 400, question: "What is the most anticipated game of 2026?", answer: "gta 6" },
+{ category: 'Video games', value: 500, question: "FaZe Clan competes most in which game?", answer: "cs:go" },
 
+{ category: "Spanish", value: 100, question: "What is the English translation of 'Hola'?", answer: "hello" },
+{ category: "Spanish", value: 200, question: "What is the English translation of 'Cómo estás'?", answer: "how are you" },
+{ category: "Spanish", value: 300, question: "What is the English translation of 'manzana'?", answer: "apple" },
+{ category: "Spanish", value: 400, question: "What is the English translation of 'vaso'?", answer: "glass" },
+{ category: "Spanish", value: 500, question: "What is the English translation of 'trabaja mañana'?", answer: "work tomorrow" },
 
-      {category: "Spanish", value: 100, question: "whats the english translation of 'Hola'", answer:"Hello"},
-      {category: "Spanish", value: 200, question: "whats the english translation of 'Cómo estás'", answer:"how are you"},
-      {category: "Spanish", value: 300, question: "whats the english translation of 'manzana", answer:"apple"},
-      {category: "Spanish", value: 400, question: "whats the english translation of 'vaso'", answer:"glass"},
-      {category: "Spanish", value: 500, question: "whats the english translation of 'trabaja mañana'", answer:"work tommorw"},
+{ category: "Religion", value: 100, question: "What is the name of the Christian religion?", answer: "christianity" },
+{ category: "Religion", value: 200, question: "What is the name of the Jewish religion?", answer: "judaism" },
+{ category: "Religion", value: 300, question: "Which religion originated in Nepal and India?", answer: "hinduism" },
+{ category: "Religion", value: 400, question: "Which religion originated in the Arabian Peninsula?", answer: "islam" },
+{ category: "Religion", value: 500, question: "Which religion originated in India and spread throughout East Asia?", answer: "buddhism" },
 
- {category: "Religion", value: 100, question:"whats the name of christian religion", answer:"christianity"},
- {category: "Religion", value: 200, question:"whats the name of jewish religion", answer:"judaism"},
- {category: "Religion", value: 300, question:"what religion is native to napal, india, ", answer:"hinduism"},
- {category: "Religion", value: 400, question:"what religion is native to africa, egypt, and west africa ", answer:"islam"},
- {category: "Religion", value: 500, question:"what religion is native to east asia", answer:"buddhism"},
 
   ]
 
 //create variables of the current player and the starting scores
 let currentPlayer = 1
 let scores = { player1: 0, player2: 0 }
+let turns = {player1: 5, player2: 5}
 let selectedCardId;
 
 // console.log(questions.find(q => q.question.toLowerCase() === document.getElementById("for200").innerText.toLowerCase()).answer.toLowerCase())
@@ -65,10 +66,11 @@ function loadScores() {
 }
 
 function submitAnswer() {
-  const userAnswer = document.getElementById('answer').value.toLowerCase();
+
+  const userAnswer = document.getElementById('answer').value.trim().toLowerCase();
   const correctAnswer = questions.find(q => q.question.toLowerCase() === document.getElementById(selectedCardId).textContent.toLowerCase()).answer.toLowerCase();
   selectedCardId = " ";
-
+  
   if (userAnswer === correctAnswer) {
     alert('Correct Answer');
     scores[`player${currentPlayer}`] += points;
@@ -79,7 +81,7 @@ function submitAnswer() {
   } else {
     scores[`player${currentPlayer}`] -= points;
     document.getElementById("player" + currentPlayer + "-score").textContent = scores[`player${currentPlayer}`];
-    alert('Incorrect Answer');
+    alert(`Incorrect Answer was ${correctAnswer}`);
     switchPlayers();
   }
   localStorage.setItem('scores', JSON.stringify(scores));
@@ -133,7 +135,9 @@ function enablesButtons(){//enables buttons when called upon in our event Listen
    nextRound.disabled = false;
   passButton1.disabled = false;
 }
-
+function renderNextRound(){
+  
+}
  
  //eventListener with prevent default because its a button event
  passButton.addEventListener('click', (e)=>{
@@ -152,13 +156,14 @@ submitAnswer()
         event.preventDefault(); // Prevent default action if an event is passed
     }
     localStorage.removeItem('scores'); // Remove the score from local storage
+    window.location.reload()
 }
 
   function clearBoard(){
     guessButton.disabled = true;
     passButton.disabled = true;
     nextRound.disabled = true;
-    document.getElementById('answer').value = "";
+    window.location.reload()
   }
 
  //TODO: remove commented code, add a function that disables submit and pass, add function that enables submit and pass. add empty event listeners for each card, addEventListener for submit and pass, fill out logic for each card very similar to below, test to see if it works, then add next round functionality with next round button(perhaps query params), add final jeopardy
